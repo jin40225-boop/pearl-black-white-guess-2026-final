@@ -1,0 +1,26 @@
+{
+  "project": "黑白猜大賽第二屆活動網站",
+  "baseline_date": "2026-05-06",
+  "timezone": "Asia/Taipei",
+  "status": "prepared",
+  "repo": null,
+  "pages_url": null,
+  "published_files": [
+    "index.html",
+    "活動當天最終版.html",
+    "deck-stage.js",
+    "sheet-snapshot.csv",
+    "assets/black-white-guess-rules.png",
+    "vendor/react.development.js",
+    "vendor/react-dom.development.js",
+    "vendor/babel.min.js",
+    "贊助獎品照片/"
+  ],
+  "verification": {
+    "local_file_open": "passed",
+    "local_http_open": "passed",
+    "bracket_generate": "passed",
+    "winner_advance": "passed",
+    "pages_public_url": "pending"
+  }
+}
