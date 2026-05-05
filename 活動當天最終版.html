@@ -4,13 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>黑白猜大賽 第二屆 · 活動當天最終版</title>
-  <script src="vendor/react.development.js"></script>
-  <script src="vendor/react-dom.development.js"></script>
+  <script src="vendor/react.production.min.js"></script>
+  <script src="vendor/react-dom.production.min.js"></script>
   <script src="vendor/babel.min.js"></script>
   <script src="deck-stage.js"></script>
   <style>
+    :root {
+      --ink: oklch(0.18 0.025 60);
+      --ink-soft: oklch(0.42 0.025 65);
+      --ink-mute: oklch(0.55 0.02 70);
+      --primary: oklch(0.46 0.14 158);
+      --primary-deep: oklch(0.36 0.13 158);
+      --primary-soft: oklch(0.94 0.05 155);
+      --accent: oklch(0.74 0.15 76);
+      --accent-soft: oklch(0.95 0.06 76);
+      --info: oklch(0.74 0.10 220);
+      --info-soft: oklch(0.95 0.04 220);
+      --paper: oklch(0.985 0.012 70);
+      --line: oklch(0.88 0.025 145);
+      --gold: oklch(0.78 0.16 90);
+      --silver: oklch(0.84 0.02 230);
+      --bronze: oklch(0.76 0.10 55);
+    }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; background: #111; }
+    body { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; background: #0a0a0a; -webkit-font-smoothing: antialiased; }
     section {
       width: 1920px;
       height: 1080px;
@@ -18,97 +35,188 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
-      color: oklch(0.18 0.02 65);
+      color: var(--ink);
       background:
-        radial-gradient(circle at 10% 10%, oklch(0.92 0.08 155 / 0.75), transparent 32%),
-        radial-gradient(circle at 90% 18%, oklch(0.95 0.07 55 / 0.64), transparent 30%),
-        radial-gradient(circle at 56% 94%, oklch(0.92 0.07 205 / 0.46), transparent 34%),
-        oklch(0.985 0.012 70);
+        radial-gradient(circle at 8% 6%, oklch(0.93 0.08 155 / 0.78), transparent 34%),
+        radial-gradient(circle at 92% 14%, oklch(0.96 0.07 60 / 0.66), transparent 32%),
+        radial-gradient(circle at 50% 96%, oklch(0.93 0.07 210 / 0.42), transparent 36%),
+        var(--paper);
     }
-    .blob { position:absolute; pointer-events:none; filter:blur(76px); border-radius:60% 40% 30% 70% / 60% 30% 70% 40%; opacity:.36; }
-    .blob-a { width:620px; height:620px; left:-180px; top:-130px; background:oklch(0.82 0.10 155); }
-    .blob-b { width:480px; height:480px; right:-100px; top:80px; background:oklch(0.90 0.08 65); }
-    .blob-c { width:360px; height:360px; left:42%; bottom:-120px; background:oklch(0.84 0.07 215); }
-    .slide-inner { flex:1; padding:48px 82px 18px; display:flex; flex-direction:column; position:relative; z-index:1; min-height:0; }
-    .slide-tag { font-size:28px; font-weight:900; letter-spacing:.14em; color:oklch(0.46 0.13 155); margin-bottom:14px; }
-    .slide-title { font-family:"PMingLiU","Microsoft JhengHei",serif; font-weight:900; color:oklch(0.14 0.02 65); line-height:1.18; letter-spacing:.05em; }
-    .slide-sub { font-size:30px; color:oklch(0.46 0.03 70); letter-spacing:.06em; line-height:1.7; }
-    .divider { height:2px; background:linear-gradient(90deg,oklch(0.72 0.11 155),transparent); border-radius:2px; margin:12px 0 24px; }
+    .blob { position:absolute; pointer-events:none; filter:blur(82px); border-radius:60% 40% 30% 70% / 60% 30% 70% 40%; opacity:.34; animation:drift 18s ease-in-out infinite alternate; }
+    .blob-a { width:660px; height:660px; left:-200px; top:-150px; background:oklch(0.82 0.11 155); animation-duration:22s; }
+    .blob-b { width:520px; height:520px; right:-120px; top:60px; background:oklch(0.92 0.10 70); animation-duration:18s; animation-delay:-6s; }
+    .blob-c { width:380px; height:380px; left:42%; bottom:-140px; background:oklch(0.84 0.08 215); animation-duration:20s; animation-delay:-3s; }
+    @keyframes drift {
+      0% { transform:translate(0,0) scale(1); }
+      100% { transform:translate(40px,-30px) scale(1.06); }
+    }
+    .slide-inner { flex:1; padding:54px 88px 16px; display:flex; flex-direction:column; position:relative; z-index:1; min-height:0; }
+    .slide-tag {
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:22px; font-weight:800; letter-spacing:.22em;
+      color:var(--primary); margin-bottom:12px; text-transform:uppercase;
+    }
+    .slide-tag::before { content:""; width:32px; height:2px; background:var(--primary); border-radius:2px; }
+    .slide-title { font-family:"Noto Serif TC","PMingLiU","Microsoft JhengHei",serif; font-weight:900; color:oklch(0.13 0.02 60); line-height:1.16; letter-spacing:.04em; }
+    .slide-sub { font-size:28px; color:var(--ink-soft); letter-spacing:.04em; line-height:1.7; }
+    .divider { height:1px; background:linear-gradient(90deg,oklch(0.72 0.11 158 / 0.7),oklch(0.78 0.08 76 / 0.5) 40%,transparent); border-radius:1px; margin:14px 0 26px; }
     .grid { display:grid; gap:18px; }
     .cols { display:flex; gap:24px; flex:1; min-height:0; }
     .col { flex:1; display:flex; flex-direction:column; gap:18px; min-width:0; }
     .card {
-      background:oklch(1 0 0 / .88);
-      border:1px solid oklch(0.88 0.04 145);
-      border-radius:18px;
-      padding:22px 26px;
-      box-shadow:0 8px 34px rgba(20,48,34,.08);
+      background:oklch(1 0 0 / .92);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:24px 28px;
+      box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 12px 38px rgba(20,48,34,.07), 0 2px 8px rgba(20,48,34,.04);
+      transition:transform .35s ease, box-shadow .35s ease;
     }
-    .soft { background:oklch(0.95 0.04 155 / .86); }
-    .amber { background:oklch(0.95 0.055 76 / .9); border-color:oklch(0.86 0.07 76); }
-    .blue { background:oklch(0.95 0.035 220 / .88); border-color:oklch(0.86 0.05 220); }
+    .soft { background:linear-gradient(160deg,oklch(0.97 0.04 155 / .94),oklch(0.95 0.05 155 / .82)); }
+    .amber { background:linear-gradient(160deg,oklch(0.97 0.05 76 / .94),oklch(0.94 0.07 76 / .85)); border-color:oklch(0.86 0.07 76); }
+    .blue { background:linear-gradient(160deg,oklch(0.97 0.03 220 / .94),oklch(0.94 0.05 220 / .85)); border-color:oklch(0.86 0.05 220); }
     .badge {
-      display:inline-flex; align-items:center; justify-content:center;
-      border-radius:999px; padding:7px 20px;
-      background:oklch(0.93 0.05 155); color:oklch(0.42 0.13 155);
-      font-size:28px; font-weight:900; letter-spacing:.08em; white-space:nowrap;
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      border-radius:999px; padding:8px 22px;
+      background:var(--primary-soft); color:var(--primary-deep);
+      font-size:22px; font-weight:900; letter-spacing:.16em; white-space:nowrap;
+      box-shadow:inset 0 0 0 1px oklch(0.86 0.06 155 / 0.6);
     }
-    .big-number { font-family:"PMingLiU","Microsoft JhengHei",serif; font-size:74px; font-weight:900; color:oklch(0.44 0.13 155); line-height:1; }
-    .timer-value { font-family:"PMingLiU","Microsoft JhengHei",serif; font-size:96px; font-weight:900; color:oklch(0.42 0.13 155); line-height:1; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
-    .timer-card { background:oklch(1 0 0 / .86); border:1px solid oklch(0.86 0.05 155); border-radius:22px; padding:28px 34px; box-shadow:0 10px 36px rgba(20,48,34,.09); }
-    .table { width:100%; border-collapse:collapse; }
-    .table th { background:oklch(0.94 0.04 155); color:oklch(0.42 0.13 155); font-size:25px; letter-spacing:.1em; padding:12px 16px; text-align:left; }
-    .table td { font-size:24px; padding:12px 16px; border-top:1px solid oklch(0.90 0.03 145); vertical-align:middle; line-height:1.45; }
+    .big-number { font-family:"Noto Serif TC","PMingLiU",serif; font-size:74px; font-weight:900; color:var(--primary); line-height:1; font-variant-numeric:tabular-nums; }
+    .timer-value {
+      font-family:"Noto Serif TC","PMingLiU",serif;
+      font-size:104px; font-weight:900; color:var(--primary);
+      line-height:1; letter-spacing:.04em; font-variant-numeric:tabular-nums;
+      text-shadow:0 1px 0 rgba(255,255,255,.4);
+    }
+    .timer-card {
+      background:linear-gradient(160deg,oklch(1 0 0 / .94),oklch(0.98 0.01 145 / .85));
+      border:1px solid oklch(0.88 0.05 155);
+      border-radius:26px; padding:30px 36px;
+      box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 44px rgba(20,48,34,.09), 0 4px 12px rgba(20,48,34,.04);
+      position:relative; overflow:hidden;
+    }
+    .timer-card::before {
+      content:""; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      border-radius:26px 26px 0 0;
+    }
     .editable {
       border:0; outline:0; background:transparent;
       border-bottom:2px dashed oklch(0.66 0.09 155);
-      font-family:"Microsoft JhengHei","PingFang TC",sans-serif;
-      color:oklch(0.20 0.03 70); padding:2px 8px; min-width:120px;
+      font-family:inherit;
+      color:var(--ink); padding:2px 8px; min-width:120px;
     }
-    .editable:focus { background:oklch(0.95 0.05 155); border-bottom-color:oklch(0.44 0.13 155); }
-    button { font-family:"Microsoft JhengHei","PingFang TC",sans-serif; }
+    .editable:focus { background:var(--primary-soft); border-bottom-color:var(--primary); }
+    button { font-family:inherit; }
     .ghost-btn {
       border:2px solid oklch(0.78 0.08 155);
-      background:white; color:oklch(0.42 0.12 155);
-      border-radius:999px; padding:12px 24px;
-      font-size:22px; font-weight:900; letter-spacing:.06em; cursor:pointer;
+      background:white; color:var(--primary-deep);
+      border-radius:999px; padding:12px 26px;
+      font-size:20px; font-weight:900; letter-spacing:.08em; cursor:pointer;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
     }
-    .primary-btn { background:oklch(0.44 0.13 155); color:white; border-color:oklch(0.44 0.13 155); }
+    .ghost-btn:hover { transform:translateY(-1px); box-shadow:0 8px 22px rgba(20,48,34,.12); }
+    .ghost-btn:active { transform:translateY(0); }
+    .primary-btn { background:var(--primary); color:white; border-color:var(--primary); box-shadow:0 8px 22px rgba(20,48,34,.18); }
+    .primary-btn:hover { background:var(--primary-deep); border-color:var(--primary-deep); }
     .score-btn {
-      width:48px; height:48px; border-radius:50%; border:0;
-      background:oklch(0.44 0.13 155); color:white;
-      font-size:28px; font-weight:900; cursor:pointer;
+      width:46px; height:46px; border-radius:50%; border:0;
+      background:linear-gradient(160deg,var(--primary),var(--primary-deep));
+      color:white; font-size:24px; font-weight:900; cursor:pointer;
+      box-shadow:0 4px 12px rgba(20,48,34,.18);
+      transition:transform .15s ease;
     }
+    .score-btn:hover { transform:scale(1.06); }
+    .score-btn:active { transform:scale(.96); }
     .slide-footer {
       display:flex; align-items:center; justify-content:space-between;
-      padding:8px 82px 16px; font-size:22px; color:oklch(0.55 0.03 80);
-      letter-spacing:.05em; position:relative; z-index:1;
+      padding:10px 88px 18px; font-size:18px; color:var(--ink-mute);
+      letter-spacing:.08em; position:relative; z-index:1;
     }
-    .progress-wrap { width:220px; height:5px; background:oklch(0.87 0.03 145); border-radius:99px; overflow:hidden; }
-    .progress { height:100%; background:oklch(0.46 0.13 155); border-radius:99px; }
-    .photo-grid { display:grid; grid-template-columns:1.25fr 1fr; grid-template-rows:1fr 1fr; gap:18px; min-height:0; flex:1; }
-    .photo-grid img { width:100%; height:100%; object-fit:cover; border-radius:18px; border:1px solid oklch(0.88 0.04 145); box-shadow:0 10px 32px rgba(20,48,34,.12); }
+    .progress-wrap { width:240px; height:4px; background:oklch(0.88 0.025 145); border-radius:99px; overflow:hidden; }
+    .progress { height:100%; background:linear-gradient(90deg,var(--primary),var(--accent)); border-radius:99px; transition:width .4s ease; }
+    .photo-grid { display:grid; grid-template-columns:1.3fr 1fr; grid-template-rows:1fr 1fr; gap:16px; min-height:0; flex:1; }
+    .photo-grid img {
+      width:100%; height:100%; object-fit:cover;
+      border-radius:20px; border:1px solid var(--line);
+      box-shadow:0 14px 38px rgba(20,48,34,.16), 0 2px 6px rgba(20,48,34,.06);
+      transition:transform .4s ease;
+    }
     .photo-grid img:first-child { grid-row:span 2; }
-    .bracket-scroll { flex:1; overflow:auto; padding:8px 4px 18px; }
-    .bracket { display:flex; gap:34px; align-items:stretch; min-width:max-content; height:100%; }
-    .round { width:260px; display:flex; flex-direction:column; }
-    .round-title { text-align:center; font-size:22px; font-weight:900; color:oklch(0.46 0.13 155); letter-spacing:.1em; margin-bottom:14px; }
+    .photo-grid img:hover { transform:scale(1.01); }
+    .bracket-scroll { flex:1; overflow:auto; padding:8px 4px 18px; scroll-behavior:smooth; }
+    .bracket-scroll::-webkit-scrollbar { height:8px; width:8px; }
+    .bracket-scroll::-webkit-scrollbar-thumb { background:oklch(0.82 0.04 155 / .6); border-radius:99px; }
+    .bracket { display:flex; gap:38px; align-items:stretch; min-width:max-content; height:100%; }
+    .round { width:248px; display:flex; flex-direction:column; }
+    .round-title {
+      text-align:center; font-size:18px; font-weight:900;
+      color:var(--primary-deep); letter-spacing:.22em;
+      margin-bottom:16px; padding-bottom:10px;
+      border-bottom:2px solid oklch(0.86 0.06 155 / 0.5);
+      text-transform:uppercase;
+    }
     .matches { flex:1; display:flex; flex-direction:column; justify-content:space-around; gap:14px; }
-    .match { border-radius:16px; border:1px solid oklch(0.88 0.04 145); background:oklch(1 0 0 / .9); box-shadow:0 6px 22px rgba(20,48,34,.08); overflow:hidden; }
-    .player { min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; font-size:19px; line-height:1.2; cursor:pointer; border-bottom:1px solid oklch(0.90 0.03 145); }
+    .match {
+      border-radius:14px; border:1px solid var(--line);
+      background:linear-gradient(160deg,oklch(1 0 0 / .96),oklch(0.99 0.005 80 / .9));
+      box-shadow:0 6px 18px rgba(20,48,34,.08), 0 1px 3px rgba(20,48,34,.04);
+      overflow:hidden; transition:box-shadow .25s ease, transform .25s ease;
+    }
+    .match:hover { box-shadow:0 10px 28px rgba(20,48,34,.14); }
+    .player {
+      min-height:56px; display:flex; align-items:center; justify-content:space-between;
+      gap:10px; padding:10px 14px; font-size:18px; line-height:1.2;
+      cursor:pointer; border-bottom:1px solid oklch(0.92 0.02 145);
+      transition:background .2s ease, color .2s ease;
+    }
+    .player:hover { background:oklch(0.97 0.04 155 / .8); }
     .player:last-child { border-bottom:0; }
-    .player .name { font-weight:900; color:oklch(0.20 0.03 70); }
-    .player .program { font-size:13px; color:oklch(0.46 0.03 70); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:172px; }
-    .player.winner { background:oklch(0.44 0.13 155); }
+    .player .name { font-weight:900; color:var(--ink); }
+    .player .program { font-size:13px; color:var(--ink-mute); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:172px; }
+    .player.winner {
+      background:linear-gradient(135deg,var(--primary),var(--primary-deep));
+      position:relative;
+    }
     .player.winner .name, .player.winner .program { color:white; }
-    .player.loser { opacity:.42; filter:grayscale(.7); text-decoration:line-through; }
-    .player.empty { color:oklch(0.62 0.02 70); cursor:default; background:oklch(0.96 0.01 80); }
-    .match-tools { display:flex; align-items:center; justify-content:center; gap:8px; padding:8px; background:oklch(0.97 0.02 145); }
-    .mini-score { font-size:22px; font-weight:900; color:oklch(0.42 0.13 155); min-width:28px; text-align:center; }
-    .champion-glow { animation: glow 1.2s ease-in-out infinite alternate; }
-    @keyframes glow { from { box-shadow:0 0 18px oklch(0.74 0.16 95); transform:scale(1); } to { box-shadow:0 0 42px oklch(0.78 0.18 95); transform:scale(1.02); } }
-    .confetti-piece { position:absolute; top:-40px; width:14px; height:24px; opacity:.9; animation:fall linear infinite; z-index:60; pointer-events:none; }
-    @keyframes fall { from { transform:translateY(-80px) rotate(0deg); } to { transform:translateY(1180px) rotate(720deg); } }
+    .player.winner::after {
+      content:"✦"; position:absolute; right:14px; top:50%; transform:translateY(-50%);
+      color:var(--gold); font-size:20px;
+    }
+    .player.loser { opacity:.36; filter:grayscale(.6); text-decoration:line-through; }
+    .player.loser:hover { background:transparent; }
+    .player.empty { color:var(--ink-mute); cursor:default; background:oklch(0.97 0.01 80); font-style:italic; }
+    .player.empty:hover { background:oklch(0.97 0.01 80); }
+    .match-tools {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      padding:8px 12px;
+      background:linear-gradient(180deg,oklch(0.98 0.02 145),oklch(0.96 0.03 145));
+      border-top:1px solid oklch(0.92 0.02 145);
+    }
+    .mini-score { font-size:22px; font-weight:900; color:var(--primary-deep); min-width:28px; text-align:center; font-variant-numeric:tabular-nums; }
+    .champion-glow { animation: glow 1.4s ease-in-out infinite alternate; }
+    @keyframes glow {
+      from { box-shadow:0 0 22px oklch(0.78 0.16 90 / .6), 0 8px 24px rgba(20,48,34,.12); transform:scale(1); }
+      to { box-shadow:0 0 56px oklch(0.82 0.18 90 / .85), 0 12px 32px rgba(20,48,34,.18); transform:scale(1.015); }
+    }
+    .confetti-piece { position:absolute; top:-40px; width:12px; height:22px; opacity:.92; animation:fall linear infinite; z-index:60; pointer-events:none; }
+    @keyframes fall {
+      from { transform:translateY(-80px) rotate(0deg); opacity:1; }
+      to { transform:translateY(1180px) rotate(720deg); opacity:0; }
+    }
+    .pulse { animation:pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse {
+      0%,100% { opacity:1; }
+      50% { opacity:.55; }
+    }
+    .ring {
+      position:absolute; border-radius:50%; border:2px solid oklch(0.46 0.14 158 / .25);
+      animation:ringExpand 3s ease-out infinite; pointer-events:none;
+    }
+    @keyframes ringExpand {
+      0% { transform:scale(0.6); opacity:.8; }
+      100% { transform:scale(1.4); opacity:0; }
+    }
   </style>
 </head>
 <body>
@@ -365,14 +473,23 @@ const Slide01 = () => (
   <section data-screen-label="01 封面">
     <Blobs/>
     <div className="slide-inner" style={{ justifyContent:'center', alignItems:'center', textAlign:'center' }}>
-      <div className="badge" style={{ marginBottom:34 }}>第二屆 · 方案友好交流賽</div>
-      <h1 className="slide-title" style={{ fontSize:94, marginBottom:24 }}>黑白猜大賽</h1>
-      <p className="slide-sub" style={{ fontSize:36 }}>
-        中華民國珍珠社會福利服務協會<br/>
-        <span style={{ fontSize:30 }}>民國 115 年 5 月 6 日（三） · 下午 1:30</span>
+      <div style={{ display:'flex', alignItems:'center', gap:18, marginBottom:30 }}>
+        <span style={{ height:1, width:88, background:'linear-gradient(90deg,transparent,oklch(0.46 0.14 158))' }}/>
+        <div className="badge" style={{ fontSize:24, padding:'10px 28px' }}>第二屆 · 方案友好交流賽</div>
+        <span style={{ height:1, width:88, background:'linear-gradient(270deg,transparent,oklch(0.46 0.14 158))' }}/>
+      </div>
+      <h1 className="slide-title" style={{ fontSize:148, marginBottom:14, letterSpacing:'.08em', background:'linear-gradient(180deg,oklch(0.18 0.03 60),oklch(0.36 0.13 158))', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>黑白猜大賽</h1>
+      <div style={{ fontSize:32, fontWeight:700, color:'var(--ink-soft)', letterSpacing:'.4em', marginBottom:36 }}>BLACK · WHITE · GUESS</div>
+      <p className="slide-sub" style={{ fontSize:34, fontWeight:600 }}>
+        中華民國珍珠社會福利服務協會
       </p>
-      <div className="card soft" style={{ marginTop:58, padding:'26px 54px' }}>
-        <span style={{ fontSize:34, fontWeight:900, letterSpacing:'.08em', color:'oklch(0.42 0.13 155)' }}>歡迎各方案夥伴，一起上場交流</span>
+      <p style={{ fontSize:26, color:'var(--ink-mute)', letterSpacing:'.12em', marginTop:8 }}>
+        民國 115 年 5 月 6 日（三）　下午 13:30
+      </p>
+      <div className="card soft" style={{ marginTop:62, padding:'22px 58px', borderRadius:999, display:'inline-flex', alignItems:'center', gap:16 }}>
+        <span style={{ fontSize:24 }}>🎉</span>
+        <span style={{ fontSize:30, fontWeight:900, letterSpacing:'.12em', color:'var(--primary-deep)' }}>歡迎各方案夥伴，一起上場交流</span>
+        <span style={{ fontSize:24 }}>🎉</span>
       </div>
     </div>
     <Footer slide={1}/>
@@ -413,6 +530,10 @@ const Slide02 = ({ state, update }) => {
   const [checkTime, checkLabel] = flowByLabel('檢錄');
   const [gameTime, gameLabel] = flowByLabel('開賽');
   const [nextTime, nextLabel, nextNote] = nextFlowItem(now);
+  const checkRemaining = flowDate(checkTime).getTime() - now.getTime();
+  const gameRemaining = flowDate(gameTime).getTime() - now.getTime();
+  const isCheckSoon = checkRemaining > 0 && checkRemaining < 5 * 60000;
+  const isGameSoon = gameRemaining > 0 && gameRemaining < 10 * 60000;
   return (
     <section data-screen-label="02 活動開始前投影畫面">
       <Blobs/>
@@ -422,29 +543,42 @@ const Slide02 = ({ state, update }) => {
           <div className="col">
             <div className="timer-card soft">
               <div className="slide-tag">CURRENT TIME</div>
-              <div className="timer-value">{formatClock(now)}</div>
-              <p style={{ fontSize:28, color:'oklch(0.44 0.03 70)', marginTop:16 }}>現在時間</p>
+              <div className="timer-value" style={{ fontSize:96 }}>{formatClock(now)}</div>
+              <p style={{ fontSize:24, color:'var(--ink-mute)', marginTop:14, letterSpacing:'.12em' }}>NOW · 現在時間</p>
             </div>
-            <div className="timer-card">
-              <div className="slide-tag">CHECK-IN COUNTDOWN</div>
-              <div className="timer-value">{formatDuration(flowDate(checkTime).getTime() - now.getTime())}</div>
-              <p style={{ fontSize:30, fontWeight:900, marginTop:14 }}>{checkTime}　{checkLabel}</p>
+            <div className={`timer-card ${isCheckSoon ? 'champion-glow' : ''}`}>
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:6 }}>
+                <div className="slide-tag" style={{ marginBottom:0 }}>CHECK-IN</div>
+                {isCheckSoon && <span className="badge" style={{ fontSize:14, padding:'4px 14px', background:'var(--accent-soft)', color:'oklch(0.42 0.14 60)' }}>即將開始</span>}
+              </div>
+              <div className="timer-value">{formatDuration(checkRemaining)}</div>
+              <div style={{ display:'flex', alignItems:'baseline', gap:14, marginTop:14 }}>
+                <span className="big-number" style={{ fontSize:38 }}>{checkTime}</span>
+                <span style={{ fontSize:28, fontWeight:900 }}>{checkLabel}</span>
+              </div>
             </div>
           </div>
           <div className="col">
-            <div className="timer-card amber">
-              <div className="slide-tag">GAME START COUNTDOWN</div>
-              <div className="timer-value">{formatDuration(flowDate(gameTime).getTime() - now.getTime())}</div>
-              <p style={{ fontSize:30, fontWeight:900, marginTop:14 }}>{gameTime}　{gameLabel}</p>
+            <div className={`timer-card amber ${isGameSoon ? 'champion-glow' : ''}`}>
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:6 }}>
+                <div className="slide-tag" style={{ marginBottom:0, color:'oklch(0.42 0.14 60)' }}>GAME START</div>
+                {isGameSoon && <span className="pulse" style={{ fontSize:18, fontWeight:900, color:'oklch(0.42 0.14 60)', letterSpacing:'.18em' }}>準備開賽</span>}
+              </div>
+              <div className="timer-value" style={{ color:'oklch(0.42 0.14 60)' }}>{formatDuration(gameRemaining)}</div>
+              <div style={{ display:'flex', alignItems:'baseline', gap:14, marginTop:14 }}>
+                <span className="big-number" style={{ fontSize:38, color:'oklch(0.42 0.14 60)' }}>{gameTime}</span>
+                <span style={{ fontSize:28, fontWeight:900 }}>{gameLabel}</span>
+              </div>
             </div>
             <ManualTimer state={state} update={update}/>
           </div>
-          <div className="col" style={{ maxWidth:420 }}>
-            <div className="timer-card blue" style={{ flex:1 }}>
-              <div className="slide-tag">NEXT UP</div>
-              <div className="big-number" style={{ fontSize:72 }}>{nextTime}</div>
-              <h3 style={{ fontSize:42, fontWeight:900, margin:'18px 0' }}>{nextLabel}</h3>
-              <p style={{ fontSize:30, color:'oklch(0.44 0.03 70)', lineHeight:1.65 }}>{nextNote}</p>
+          <div className="col" style={{ maxWidth:430 }}>
+            <div className="timer-card blue" style={{ flex:1, display:'flex', flexDirection:'column', justifyContent:'center' }}>
+              <div className="slide-tag" style={{ color:'oklch(0.42 0.13 220)' }}>NEXT UP · 接下來</div>
+              <div className="big-number" style={{ fontSize:96, color:'oklch(0.42 0.13 220)' }}>{nextTime}</div>
+              <h3 style={{ fontSize:46, fontWeight:900, margin:'20px 0 14px' }}>{nextLabel}</h3>
+              <div style={{ height:2, width:60, background:'oklch(0.62 0.10 220)', borderRadius:2, marginBottom:14 }}/>
+              <p style={{ fontSize:26, color:'var(--ink-soft)', lineHeight:1.7 }}>{nextNote}</p>
             </div>
           </div>
         </div>
@@ -454,114 +588,194 @@ const Slide02 = ({ state, update }) => {
   );
 };
 
-const Slide03 = () => (
-  <section data-screen-label="03 活動時間軸">
-    <Blobs/>
-    <div className="slide-inner">
-      <Title tag="SCHEDULE · 活動時間軸" title="今日正式流程" sub="檢錄、進場、健康操、開賽、冠軍對決、頒獎與茶敘"/>
-      <div className="grid" style={{ gridTemplateColumns:'1fr 1fr', gap:18 }}>
-        {FLOW.map(([time, label, note], i) => (
-          <div key={time} className={`card ${i === 0 ? 'soft' : ''}`} style={{ display:'grid', gridTemplateColumns:'132px 1fr', alignItems:'center', gap:20 }}>
-            <div className="big-number" style={{ fontSize:52 }}>{time}</div>
-            <div>
-              <div style={{ fontSize:36, fontWeight:900, letterSpacing:'.08em' }}>{label}</div>
-              <div style={{ fontSize:27, color:'oklch(0.45 0.03 70)', marginTop:6, lineHeight:1.5 }}>{note}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-    <Footer slide={3}/>
-  </section>
-);
-
-const Slide04 = () => (
-  <section data-screen-label="04 贊助獎品">
-    <Blobs/>
-    <div className="slide-inner">
-      <Title tag="PRIZES · 贊助獎品" title="本次獎品與贊助夥伴" sub="感謝大家讓這場友好交流賽更熱鬧"/>
-      <div className="cols">
-        <div className="col" style={{ flex:1.1 }}>
-          <div className="photo-grid">
-            <img src="贊助獎品照片/S__222363659_0.jpg" alt="贊助獎品照片 1"/>
-            <img src="贊助獎品照片/S__222363660_0.jpg" alt="贊助獎品照片 2"/>
-            <img src="贊助獎品照片/S__222363665.jpg" alt="贊助獎品照片 3"/>
-          </div>
-        </div>
-        <div className="col">
-          {[
-            '身心障礙者服務中心(第一區)',
-            '築心會所',
-            '暖心專線',
-            '以及現場的夥伴們！',
-          ].map((name, i) => (
-            <div key={name} className={`card ${i === 3 ? 'amber' : 'soft'}`} style={{ flex:1, display:'flex', alignItems:'center' }}>
-              <div>
-                <div className="badge" style={{ marginBottom:16 }}>THANKS {String(i + 1).padStart(2, '0')}</div>
-                <h3 style={{ fontSize:42, fontWeight:900, lineHeight:1.3 }}>{name}</h3>
+const Slide03 = () => {
+  const now = useNow();
+  const isPast = time => isTimedFlow([time]) && flowDate(time).getTime() < now.getTime();
+  const isCurrent = (time, idx) => {
+    if (!isTimedFlow([time])) return false;
+    const start = flowDate(time).getTime();
+    const next = idx < FLOW.length - 1 && isTimedFlow(FLOW[idx + 1]) ? flowDate(FLOW[idx + 1][0]).getTime() : start + 30 * 60000;
+    return now.getTime() >= start && now.getTime() < next;
+  };
+  return (
+    <section data-screen-label="03 活動時間軸">
+      <Blobs/>
+      <div className="slide-inner">
+        <Title tag="SCHEDULE · 活動時間軸" title="今日正式流程" sub="檢錄、進場、健康操、開賽、冠軍對決、頒獎與茶敘"/>
+        <div style={{ display:'flex', flexDirection:'column', gap:14, flex:1, minHeight:0, paddingLeft:8 }}>
+          {FLOW.map(([time, label, note], i) => {
+            const past = isPast(time);
+            const current = isCurrent(time, i);
+            const dotColor = current ? 'var(--accent)' : past ? 'oklch(0.78 0.04 145)' : 'var(--primary)';
+            return (
+              <div key={time + label} style={{ display:'flex', alignItems:'stretch', gap:24, position:'relative' }}>
+                <div style={{ display:'flex', flexDirection:'column', alignItems:'center', width:24 }}>
+                  <div style={{
+                    width:18, height:18, borderRadius:'50%',
+                    background:dotColor,
+                    boxShadow:current ? `0 0 0 6px oklch(0.74 0.15 76 / .25), 0 0 18px ${dotColor}` : '0 0 0 4px white, 0 0 0 5px ' + dotColor,
+                    marginTop:32, flexShrink:0,
+                  }} className={current ? 'pulse' : ''}/>
+                  {i < FLOW.length - 1 && (
+                    <div style={{ flex:1, width:2, background:past ? 'oklch(0.78 0.04 145)' : 'linear-gradient(180deg,oklch(0.46 0.14 158 / .5),oklch(0.78 0.04 145 / .3))', marginTop:6 }}/>
+                  )}
+                </div>
+                <div className={`card ${current ? 'amber' : i === 0 ? 'soft' : ''}`} style={{
+                  flex:1, display:'grid', gridTemplateColumns:'160px 1fr auto', alignItems:'center', gap:20,
+                  opacity:past && !current ? .55 : 1, padding:'18px 26px',
+                }}>
+                  <div className="big-number" style={{ fontSize:48, color:current ? 'oklch(0.42 0.14 60)' : 'var(--primary)' }}>{time}</div>
+                  <div>
+                    <div style={{ fontSize:32, fontWeight:900, letterSpacing:'.06em' }}>{label}</div>
+                    <div style={{ fontSize:22, color:'var(--ink-soft)', marginTop:4, lineHeight:1.55 }}>{note}</div>
+                  </div>
+                  {current && <span className="badge" style={{ background:'oklch(0.42 0.14 60)', color:'white', fontSize:16, padding:'6px 16px' }}>進行中</span>}
+                  {past && !current && <span style={{ fontSize:16, color:'var(--ink-mute)', letterSpacing:'.2em' }}>已完成</span>}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
-    </div>
-    <Footer slide={4}/>
-  </section>
-);
+      <Footer slide={3}/>
+    </section>
+  );
+};
 
-const Slide05 = () => (
-  <section data-screen-label="05 黑白猜怎麼玩">
-    <Blobs/>
-    <div className="slide-inner">
-      <Title tag="HOW TO PLAY · 黑白猜怎麼玩" title="男生女生配：反應力與心理博弈" sub="這次採用經典黑白猜規則，不是猜手指總和"/>
-      <div className="cols">
-        <div className="col" style={{ flex:1.08 }}>
-          <img src="assets/black-white-guess-rules.png" alt="男生女生配規則說明圖" style={{ width:'100%', height:'100%', objectFit:'cover', borderRadius:22, border:'1px solid oklch(0.88 0.04 145)', boxShadow:'0 10px 36px rgba(20,48,34,.12)' }}/>
-        </div>
-        <div className="col">
-          {[
-            ['第一階段：猜拳決定進攻權','雙方先猜拳。平手繼續猜，直到分出勝負；贏的人取得進攻權，輸的人進入防禦。'],
-            ['第二階段：喊「男生女生配」','進攻方一邊大喊「男生女生配」，喊到「配」時用食指指向上、下、左、右其中一個方向。'],
-            ['防禦方：同時轉頭','防禦方在「配」的同時，臉部隨機轉向上、下、左、右其中一個方向。'],
-            ['第三階段：勝負判定','如果手指方向與頭轉方向一致，進攻成功；方向不同則該回合不算，重新猜拳。'],
-          ].map(([title, text], i) => (
-            <div key={title} className={`card ${i === 1 ? 'amber' : ''}`} style={{ flex:1 }}>
-              <h3 style={{ fontSize:32, fontWeight:900, marginBottom:10 }}>{title}</h3>
-              <p style={{ fontSize:27, color:'oklch(0.43 0.03 70)', lineHeight:1.62 }}>{text}</p>
+const Slide04 = () => {
+  const partners = [
+    { name:'身心障礙者服務中心(第一區)', desc:'長期陪伴身障夥伴的在地夥伴' },
+    { name:'築心會所', desc:'精神障礙協作模式服務據點' },
+    { name:'暖心專線', desc:'精神疾病病人及家庭支持服務' },
+    { name:'現場所有夥伴們', desc:'每一位到場參與、加油的你' },
+  ];
+  return (
+    <section data-screen-label="04 贊助獎品">
+      <Blobs/>
+      <div className="slide-inner">
+        <Title tag="PRIZES & PARTNERS · 贊助獎品" title="本次獎品與贊助夥伴" sub="感謝大家讓這場友好交流賽更熱鬧"/>
+        <div className="cols">
+          <div className="col" style={{ flex:1.15 }}>
+            <div style={{ display:'flex', alignItems:'center', gap:14, marginBottom:14 }}>
+              <span className="badge">PRIZES · 獎品照片</span>
+              <span style={{ fontSize:20, color:'var(--ink-mute)' }}>由各方案夥伴共同贊助</span>
             </div>
-          ))}
-        </div>
-      </div>
-    </div>
-    <Footer slide={5}/>
-  </section>
-);
-
-const Slide06 = () => (
-  <section data-screen-label="06 賽制">
-    <Blobs/>
-    <div className="slide-inner">
-      <Title tag="FORMAT · 賽制" title="本次比賽賽制" sub="初賽快速決勝，四強開始採多局制"/>
-      <div className="cols">
-        {[
-          ['初賽至八強','一局決勝負','所有進入準決賽前的對戰，直接由一回合黑白猜決定勝負。'],
-          ['四強賽','三局兩勝制','四強開始，先拿到 2 點者晉級冠軍賽。'],
-          ['冠軍賽','五局三勝制','冠軍對決採五局三勝，先拿到 3 點者成為本屆冠軍。'],
-          ['挑戰前屆冠軍','五局三勝制','本屆冠軍將與前屆冠軍：家暴相對人處遇方案 施澤程 對戰。'],
-        ].map(([label, rule, note], i) => (
-          <div key={label} className={`card ${i === 3 ? 'amber' : i === 2 ? 'blue' : 'soft'}`} style={{ flex:1, display:'flex', flexDirection:'column', justifyContent:'space-between' }}>
-            <div>
-              <div className="badge" style={{ marginBottom:22 }}>{label}</div>
-              <h3 className="slide-title" style={{ fontSize:46, marginBottom:18 }}>{rule}</h3>
+            <div className="photo-grid" style={{ flex:1 }}>
+              <img src="贊助獎品照片/S__222363659_0.jpg" alt="贊助獎品照片 1"/>
+              <img src="贊助獎品照片/S__222363660_0.jpg" alt="贊助獎品照片 2"/>
+              <img src="贊助獎品照片/S__222363665.jpg" alt="贊助獎品照片 3"/>
             </div>
-            <p style={{ fontSize:30, color:'oklch(0.43 0.03 70)', lineHeight:1.7 }}>{note}</p>
           </div>
-        ))}
+          <div className="col">
+            <div style={{ display:'flex', alignItems:'center', gap:14, marginBottom:4 }}>
+              <span className="badge" style={{ background:'var(--accent-soft)', color:'oklch(0.42 0.14 60)' }}>THANKS · 致謝對象</span>
+            </div>
+            {partners.map((p, i) => (
+              <div key={p.name} className={`card ${i === 3 ? 'amber' : 'soft'}`} style={{ flex:1, display:'flex', alignItems:'center', gap:20 }}>
+                <div style={{
+                  flexShrink:0, width:60, height:60, borderRadius:'50%',
+                  background:i === 3 ? 'oklch(0.42 0.14 60)' : 'var(--primary)',
+                  color:'white', display:'grid', placeItems:'center',
+                  fontSize:24, fontWeight:900, fontFamily:'"Noto Serif TC",serif',
+                  boxShadow:'0 6px 18px rgba(20,48,34,.15)',
+                }}>{String(i + 1).padStart(2, '0')}</div>
+                <div style={{ flex:1 }}>
+                  <h3 style={{ fontSize:32, fontWeight:900, lineHeight:1.3 }}>{p.name}</h3>
+                  <p style={{ fontSize:20, color:'var(--ink-soft)', marginTop:6, lineHeight:1.5 }}>{p.desc}</p>
+                </div>
+                {i === 3 && <span style={{ fontSize:36 }}>💚</span>}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
-    <Footer slide={6}/>
-  </section>
-);
+      <Footer slide={4}/>
+    </section>
+  );
+};
+
+const Slide05 = () => {
+  const steps = [
+    { stage:'STAGE 01', title:'猜拳決定進攻權', text:'雙方先猜拳。平手繼續猜，直到分出勝負；贏的人取得進攻權，輸的人進入防禦。', icon:'✊', tone:'soft' },
+    { stage:'STAGE 02', title:'喊「男生女生配」', text:'進攻方一邊大喊「男生女生配」，喊到「配」時用食指指向上、下、左、右其中一個方向。', icon:'📣', tone:'amber', highlight:true },
+    { stage:'STAGE 02·B', title:'防禦方：同時轉頭', text:'防禦方在「配」的同時，臉部隨機轉向上、下、左、右其中一個方向。', icon:'👀', tone:'soft' },
+    { stage:'STAGE 03', title:'勝負判定', text:'手指方向與頭轉方向一致 → 進攻成功；方向不同則該回合不算，重新猜拳。', icon:'🎯', tone:'blue' },
+  ];
+  return (
+    <section data-screen-label="05 黑白猜怎麼玩">
+      <Blobs/>
+      <div className="slide-inner">
+        <Title tag="HOW TO PLAY · 黑白猜怎麼玩" title="男生女生配：反應力與心理博弈" sub="這次採用經典黑白猜規則，不是猜手指總和"/>
+        <div className="cols">
+          <div className="col" style={{ flex:1.08 }}>
+            <div style={{ position:'relative', flex:1, borderRadius:24, overflow:'hidden', border:'1px solid var(--line)', boxShadow:'0 14px 42px rgba(20,48,34,.14)' }}>
+              <img src="assets/black-white-guess-rules.png" alt="男生女生配規則說明圖" style={{ width:'100%', height:'100%', objectFit:'cover', display:'block' }}/>
+              <div style={{ position:'absolute', top:18, left:18, padding:'8px 18px', borderRadius:999, background:'oklch(1 0 0 / .92)', backdropFilter:'blur(8px)', fontSize:18, fontWeight:900, letterSpacing:'.2em', color:'var(--primary-deep)' }}>規則圖示</div>
+            </div>
+          </div>
+          <div className="col">
+            {steps.map((s, i) => (
+              <div key={s.stage} className={`card ${s.tone === 'amber' ? 'amber' : s.tone === 'blue' ? 'blue' : 'soft'}`} style={{ flex:1, display:'flex', alignItems:'center', gap:18, padding:'18px 24px', position:'relative' }}>
+                <div style={{
+                  flexShrink:0, width:64, height:64, borderRadius:18,
+                  background:'oklch(1 0 0 / .88)', display:'grid', placeItems:'center',
+                  fontSize:30, boxShadow:'0 6px 16px rgba(20,48,34,.1)',
+                }}>{s.icon}</div>
+                <div style={{ flex:1 }}>
+                  <div style={{ fontSize:14, fontWeight:900, letterSpacing:'.24em', color:s.tone === 'amber' ? 'oklch(0.42 0.14 60)' : s.tone === 'blue' ? 'oklch(0.42 0.13 220)' : 'var(--primary-deep)', marginBottom:4 }}>{s.stage}</div>
+                  <h3 style={{ fontSize:26, fontWeight:900, marginBottom:6 }}>{s.title}</h3>
+                  <p style={{ fontSize:19, color:'var(--ink-soft)', lineHeight:1.55 }}>{s.text}</p>
+                </div>
+                {s.highlight && (
+                  <div style={{ position:'absolute', top:-10, right:-10, padding:'6px 14px', borderRadius:999, background:'oklch(0.42 0.14 60)', color:'white', fontSize:14, fontWeight:900, letterSpacing:'.18em', boxShadow:'0 6px 16px rgba(20,48,34,.18)' }}>關鍵口訣</div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <Footer slide={5}/>
+    </section>
+  );
+};
+
+const Slide06 = () => {
+  const formats = [
+    { label:'初賽至八強', rule:'一局決勝負', target:'1', target_text:'勝即晉級', note:'所有進入準決賽前的對戰，直接由一回合黑白猜決定勝負。', tone:'soft' },
+    { label:'四強賽', rule:'三局兩勝制', target:'2', target_text:'點即晉級', note:'四強開始，先拿到 2 點者晉級冠軍賽。', tone:'soft' },
+    { label:'冠軍賽', rule:'五局三勝制', target:'3', target_text:'點即冠軍', note:'冠軍對決採五局三勝，先拿到 3 點者成為本屆冠軍。', tone:'blue' },
+    { label:'挑戰前屆冠軍', rule:'五局三勝制', target:'3', target_text:'點即勝出', note:'本屆冠軍將與前屆冠軍：家暴相對人處遇方案 施澤程 對戰。', tone:'amber', special:true },
+  ];
+  return (
+    <section data-screen-label="06 賽制">
+      <Blobs/>
+      <div className="slide-inner">
+        <Title tag="FORMAT · 賽制" title="本次比賽賽制" sub="初賽快速決勝，四強開始採多局制"/>
+        <div className="cols">
+          {formats.map((f, i) => (
+            <div key={f.label} className={`card ${f.tone}`} style={{ flex:1, display:'flex', flexDirection:'column', justifyContent:'space-between', padding:'28px 26px', position:'relative' }}>
+              {f.special && (
+                <div style={{ position:'absolute', top:-12, left:'50%', transform:'translateX(-50%)', padding:'6px 18px', borderRadius:999, background:'linear-gradient(135deg,oklch(0.42 0.14 60),oklch(0.78 0.16 90))', color:'white', fontSize:14, fontWeight:900, letterSpacing:'.18em', boxShadow:'0 6px 16px rgba(20,48,34,.2)' }}>SPECIAL MATCH</div>
+              )}
+              <div>
+                <div className="badge" style={{ marginBottom:18, fontSize:18, padding:'7px 18px' }}>STAGE {String(i + 1).padStart(2, '0')}</div>
+                <h3 style={{ fontSize:30, fontWeight:900, marginBottom:14, color:'var(--ink)' }}>{f.label}</h3>
+                <div style={{ display:'flex', alignItems:'baseline', gap:6, marginBottom:8 }}>
+                  <span className="big-number" style={{ fontSize:78, color:f.tone === 'amber' ? 'oklch(0.42 0.14 60)' : f.tone === 'blue' ? 'oklch(0.42 0.13 220)' : 'var(--primary)' }}>{f.target}</span>
+                  <span style={{ fontSize:22, fontWeight:900, color:'var(--ink-soft)', letterSpacing:'.06em' }}>{f.target_text}</span>
+                </div>
+                <h4 className="slide-title" style={{ fontSize:38, marginBottom:18, lineHeight:1.2 }}>{f.rule}</h4>
+                <div style={{ height:1, background:'oklch(0.85 0.04 145 / .6)', marginBottom:14 }}/>
+              </div>
+              <p style={{ fontSize:21, color:'var(--ink-soft)', lineHeight:1.65 }}>{f.note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <Footer slide={6}/>
+    </section>
+  );
+};
 
 const PlayerRow = ({ player, match, onWin }) => {
   if (!player) return <div className="player empty"><span>待定</span></div>;
@@ -655,14 +869,19 @@ const TournamentBracket = ({ state, update, compact=false }) => {
 const Slide07 = ({ state, update }) => {
   const players = state.players || DEFAULT_PLAYERS;
   const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+  const hasRounds = (state.rounds || []).length > 0;
   const sync = async () => {
-    setStatus('同步中...');
+    setBusy(true);
+    setStatus('同步中…');
     try {
       const fresh = await loadSheetPlayers();
       update({ players:fresh });
-      setStatus(`已同步 ${fresh.length} 位選手`);
+      setStatus(`✓ 已同步 ${fresh.length} 位選手`);
     } catch (err) {
-      setStatus(`同步失敗，使用目前名單：${err.message}`);
+      setStatus(`✗ 同步失敗，沿用目前名單：${err.message}`);
+    } finally {
+      setBusy(false);
     }
   };
   const generate = () => {
@@ -671,7 +890,12 @@ const Slide07 = ({ state, update }) => {
       return;
     }
     update({ rounds:createRounds(players), challenge:{ s1:0, s2:0, winner:null } });
-    setStatus('已隨機產生金字塔對戰表');
+    setStatus('✓ 已隨機產生金字塔對戰表');
+  };
+  const clear = () => {
+    if (hasRounds && !window.confirm('確定要清除目前的賽程嗎？')) return;
+    update({ rounds:[], challenge:{ s1:0, s2:0, winner:null } });
+    setStatus('已清除賽程');
   };
   return (
     <section data-screen-label="07 對戰表">
@@ -679,25 +903,33 @@ const Slide07 = ({ state, update }) => {
       <div className="slide-inner">
         <Title tag="TOURNAMENT · 今日對戰表" title="金字塔淘汰賽操作台" sub="同步 Google Sheet 名單，按下按鈕後隨機產生對戰表；點選勝利者即可晉級"/>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:18, marginBottom:14 }}>
-          <div style={{ display:'flex', gap:12, flexWrap:'wrap' }}>
-            <button className="ghost-btn" onClick={sync}>同步 Google Sheet</button>
-            <button className="ghost-btn primary-btn" onClick={generate}>隨機產生對戰表</button>
-            <button className="ghost-btn" onClick={() => update({ rounds:[], challenge:{ s1:0, s2:0, winner:null } })}>清除賽程</button>
+          <div style={{ display:'flex', gap:12, flexWrap:'wrap', alignItems:'center' }}>
+            <button className="ghost-btn" onClick={sync} disabled={busy}>{busy ? '同步中…' : '↻ 同步 Google Sheet'}</button>
+            <button className="ghost-btn primary-btn" onClick={generate}>⚡ 隨機產生對戰表</button>
+            <button className="ghost-btn" onClick={clear}>清除賽程</button>
           </div>
-          <div className="badge">{players.length} 位選手</div>
+          <div style={{ display:'flex', gap:10, alignItems:'center' }}>
+            {status && <span style={{ fontSize:18, color:status.startsWith('✓') ? 'var(--primary-deep)' : status.startsWith('✗') ? 'oklch(0.5 0.18 30)' : 'var(--ink-mute)' }}>{status}</span>}
+            <div className="badge">{players.length} 位選手</div>
+          </div>
         </div>
-        <div style={{ display:'grid', gridTemplateColumns:'360px 1fr', gap:18, minHeight:0, flex:1 }}>
-          <div className="card" style={{ overflow:'hidden', display:'flex', flexDirection:'column', minHeight:0 }}>
-            <h3 style={{ fontSize:30, fontWeight:900, marginBottom:12 }}>目前參賽名單</h3>
-            <div style={{ overflow:'auto', display:'flex', flexDirection:'column', gap:8, paddingRight:4 }}>
+        <div style={{ display:'grid', gridTemplateColumns:'340px 1fr', gap:18, minHeight:0, flex:1 }}>
+          <div className="card" style={{ overflow:'hidden', display:'flex', flexDirection:'column', minHeight:0, padding:'20px 22px' }}>
+            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
+              <h3 style={{ fontSize:24, fontWeight:900 }}>目前參賽名單</h3>
+              <span style={{ fontSize:13, fontWeight:900, letterSpacing:'.18em', color:'var(--ink-mute)' }}>ROSTER</span>
+            </div>
+            <div style={{ overflow:'auto', display:'flex', flexDirection:'column', gap:6, paddingRight:6 }}>
               {players.map((p, i) => (
-                <div key={uid(p)} className="soft" style={{ borderRadius:12, padding:'9px 12px' }}>
-                  <div style={{ fontSize:22, fontWeight:900 }}>{i + 1}. {p.name}</div>
-                  <div style={{ fontSize:15, color:'oklch(0.45 0.03 70)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{p.program}</div>
+                <div key={uid(p) + i} style={{ display:'flex', alignItems:'center', gap:10, padding:'8px 10px', borderRadius:10, background:'oklch(0.97 0.02 145 / .7)', border:'1px solid oklch(0.92 0.02 145)' }}>
+                  <div style={{ flexShrink:0, width:28, height:28, borderRadius:'50%', background:'var(--primary)', color:'white', display:'grid', placeItems:'center', fontSize:13, fontWeight:900 }}>{i + 1}</div>
+                  <div style={{ flex:1, minWidth:0 }}>
+                    <div style={{ fontSize:18, fontWeight:900 }}>{p.name}</div>
+                    <div style={{ fontSize:12, color:'var(--ink-mute)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{p.program}</div>
+                  </div>
                 </div>
               ))}
             </div>
-            <p style={{ marginTop:12, fontSize:18, color:'oklch(0.45 0.03 70)' }}>{status}</p>
           </div>
           <TournamentBracket state={state} update={update}/>
         </div>
@@ -718,30 +950,61 @@ const ChallengeControls = ({ state, update }) => {
     if (next.s2 >= 3) next.winner = FORMER_CHAMPION;
     update({ challenge:next });
   };
-  return (
-    <div className={`card amber ${challenge.winner ? 'champion-glow' : ''}`} style={{ padding:26 }}>
-      {challenge.winner && <Confetti/>}
-      <div className="badge" style={{ marginBottom:16 }}>挑戰前屆冠軍賽 · 五局三勝</div>
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 90px 1fr', gap:18, alignItems:'center' }}>
-        {[champion, FORMER_CHAMPION].map((p, i) => (
-          <div key={i} style={{ textAlign:'center' }}>
-            <div style={{ fontSize:34, fontWeight:900 }}>{p ? p.name : '本屆冠軍待定'}</div>
-            <div style={{ fontSize:20, color:'oklch(0.45 0.03 70)', marginTop:5 }}>{p ? p.program : '完成冠軍賽後自動帶入'}</div>
-            <div className="big-number" style={{ fontSize:96, marginTop:16 }}>{i === 0 ? challenge.s1 : challenge.s2}</div>
-            <div style={{ display:'flex', justifyContent:'center', gap:10, marginTop:10 }}>
-              <button className="score-btn" onClick={() => add(i === 0 ? 's1' : 's2', -1)}>−</button>
-              <button className="score-btn" onClick={() => add(i === 0 ? 's1' : 's2', 1)}>＋</button>
-            </div>
-          </div>
-        ))}
-        <div className="slide-title" style={{ fontSize:56, textAlign:'center' }}>VS</div>
+  const winnerKey = challenge.winner ? (uid(challenge.winner) === uid(champion) ? 'left' : 'right') : null;
+  const renderPlayer = (p, side, score, isWinner) => (
+    <div style={{
+      textAlign:'center', padding:'18px 14px', borderRadius:18,
+      background:isWinner ? 'linear-gradient(160deg,oklch(0.96 0.10 90 / .5),oklch(0.92 0.14 76 / .35))' : 'oklch(1 0 0 / .5)',
+      border:isWinner ? '2px solid var(--gold)' : '1px solid oklch(0.88 0.05 76 / .5)',
+      transition:'all .4s ease',
+    }}>
+      <div style={{ width:64, height:64, margin:'0 auto 10px', borderRadius:'50%', background:'linear-gradient(160deg,oklch(0.42 0.14 60),oklch(0.78 0.16 90))', display:'grid', placeItems:'center', color:'white', fontSize:24, fontWeight:900, fontFamily:'"Noto Serif TC",serif', boxShadow:'0 6px 16px rgba(20,48,34,.18)' }}>
+        {side === 'left' ? '冠' : '挑'}
       </div>
-      <div style={{ textAlign:'center', marginTop:18 }}>
+      <div style={{ fontSize:14, fontWeight:900, letterSpacing:'.22em', color:'var(--ink-mute)', marginBottom:6 }}>
+        {side === 'left' ? '本屆冠軍' : '前屆冠軍'}
+      </div>
+      <div style={{ fontSize:30, fontWeight:900, color:'var(--ink)' }}>{p ? p.name : '本屆冠軍待定'}</div>
+      <div style={{ fontSize:16, color:'var(--ink-mute)', marginTop:4, lineHeight:1.4, minHeight:22 }}>{p ? p.program : '完成冠軍賽後自動帶入'}</div>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:8, marginTop:14 }}>
+        {[0,1,2].map(idx => (
+          <div key={idx} style={{
+            width:14, height:14, borderRadius:'50%',
+            background:idx < score ? 'var(--gold)' : 'oklch(0.88 0.04 76 / .5)',
+            boxShadow:idx < score ? '0 0 8px oklch(0.78 0.16 90 / .6)' : 'none',
+            transition:'all .3s ease',
+          }}/>
+        ))}
+      </div>
+      <div className="big-number" style={{ fontSize:74, marginTop:8, color:'oklch(0.42 0.14 60)' }}>{score}</div>
+      <div style={{ display:'flex', justifyContent:'center', gap:8, marginTop:8 }}>
+        <button className="score-btn" onClick={() => add(side === 'left' ? 's1' : 's2', -1)}>−</button>
+        <button className="score-btn" onClick={() => add(side === 'left' ? 's1' : 's2', 1)}>＋</button>
+      </div>
+    </div>
+  );
+  return (
+    <div className={`card amber ${challenge.winner ? 'champion-glow' : ''}`} style={{ padding:24, position:'relative', overflow:'hidden' }}>
+      {challenge.winner && <Confetti/>}
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16 }}>
+        <div className="badge" style={{ background:'oklch(0.42 0.14 60)', color:'white' }}>挑戰前屆冠軍賽 · 五局三勝</div>
+        <div style={{ fontSize:14, fontWeight:900, letterSpacing:'.2em', color:'var(--ink-mute)' }}>FIRST TO 3</div>
+      </div>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 60px 1fr', gap:14, alignItems:'center' }}>
+        {renderPlayer(champion, 'left', challenge.s1, winnerKey === 'left')}
+        <div style={{ textAlign:'center' }}>
+          <div className="slide-title" style={{ fontSize:48, color:'oklch(0.42 0.14 60)', letterSpacing:'.04em' }}>VS</div>
+          <div style={{ width:1, height:80, background:'oklch(0.78 0.08 76 / .5)', margin:'8px auto' }}/>
+        </div>
+        {renderPlayer(FORMER_CHAMPION, 'right', challenge.s2, winnerKey === 'right')}
+      </div>
+      <div style={{ textAlign:'center', marginTop:16 }}>
         <button className="ghost-btn" onClick={() => patch({ s1:0, s2:0, winner:null })}>重設挑戰賽</button>
       </div>
       {challenge.winner && (
-        <div style={{ textAlign:'center', fontSize:32, fontWeight:900, marginTop:18, color:'oklch(0.42 0.13 155)' }}>
-          最終勝利者：{challenge.winner.name}
+        <div style={{ textAlign:'center', marginTop:14, padding:'14px 22px', borderRadius:14, background:'linear-gradient(135deg,var(--gold),oklch(0.86 0.18 90))', boxShadow:'0 10px 28px rgba(120,80,20,.25)' }}>
+          <div style={{ fontSize:14, fontWeight:900, letterSpacing:'.22em', color:'oklch(0.28 0.08 60)' }}>FINAL CHAMPION</div>
+          <div style={{ fontSize:30, fontWeight:900, color:'oklch(0.18 0.05 60)', marginTop:4 }}>🏆 {challenge.winner.name}</div>
         </div>
       )}
     </div>
@@ -762,31 +1025,54 @@ const Slide08 = ({ state, update }) => (
   </section>
 );
 
-const AwardCard = ({ label, player, accent }) => (
-  <div className="card" style={{ flex:1, textAlign:'center', background:accent, display:'flex', flexDirection:'column', justifyContent:'center' }}>
-    <div className="badge" style={{ margin:'0 auto 24px' }}>{label}</div>
-    <div className="slide-title" style={{ fontSize:58 }}>{player ? player.name : '待定'}</div>
-    <div style={{ fontSize:26, color:'oklch(0.42 0.03 70)', marginTop:18, lineHeight:1.5 }}>{player ? player.program : '完成賽程後自動帶入'}</div>
+const AwardCard = ({ label, rank, player, accent, accentLight, height, decoration, won }) => (
+  <div className="card" style={{
+    flex:1, textAlign:'center',
+    background:`linear-gradient(160deg, ${accentLight}, oklch(1 0 0 / .8))`,
+    border:`2px solid ${accent}`,
+    display:'flex', flexDirection:'column', justifyContent:'flex-end',
+    height, position:'relative', padding:'24px 18px', overflow:'hidden',
+  }} className={`card ${won ? 'champion-glow' : ''}`}>
+    <div style={{
+      position:'absolute', top:14, left:'50%', transform:'translateX(-50%)',
+      fontFamily:'"Noto Serif TC",serif', fontSize:120, fontWeight:900,
+      color:accent, opacity:.18, lineHeight:1, letterSpacing:'-.04em',
+    }}>{decoration}</div>
+    <div style={{ position:'relative', zIndex:1 }}>
+      <div className="badge" style={{ background:accent, color:'white', margin:'0 auto 18px', fontSize:18, padding:'8px 22px' }}>{label}</div>
+      <div style={{ fontSize:14, fontWeight:900, letterSpacing:'.3em', color:'var(--ink-mute)', marginBottom:10 }}>RANK · {rank}</div>
+      <div className="slide-title" style={{ fontSize:player && player.name && player.name.length > 8 ? 36 : 50, lineHeight:1.2 }}>{player ? player.name : '待定'}</div>
+      <div style={{ fontSize:20, color:'var(--ink-soft)', marginTop:14, lineHeight:1.5, minHeight:48 }}>{player ? player.program : '完成賽程後自動帶入'}</div>
+    </div>
   </div>
 );
 
 const Slide09 = ({ state }) => {
   const results = topResults(state.rounds || []);
   const challengeWinner = state.challenge?.winner || null;
+  const thirdPlayer = results.third?.length ? { name:results.third.map(p => p.name).join('、'), program:'四強賽落敗者' } : null;
   return (
     <section data-screen-label="09 頒獎典禮">
       <Blobs/>
       <div className="slide-inner">
         {(results.champion || challengeWinner) && <Confetti/>}
         <Title tag="AWARDS · 頒獎典禮" title="本次前三名" sub="依對戰表操作結果自動列出"/>
-        <div className="cols">
-          <AwardCard label="冠軍" player={results.champion} accent="oklch(0.90 0.09 90)"/>
-          <AwardCard label="亞軍" player={results.runnerUp} accent="oklch(0.94 0.02 250)"/>
-          <AwardCard label="季軍" player={results.third?.length ? { name:results.third.map(p => p.name).join('、'), program:'四強賽落敗者' } : null} accent="oklch(0.88 0.08 60)"/>
+        <div style={{ display:'grid', gridTemplateColumns:'1fr 1.2fr 1fr', gap:18, alignItems:'flex-end', flex:1, minHeight:0 }}>
+          <AwardCard label="亞軍" rank="2nd" player={results.runnerUp} accent="var(--silver)" accentLight="oklch(0.96 0.02 230)" height="78%" decoration="2" won={!!results.runnerUp}/>
+          <AwardCard label="冠軍" rank="1st" player={results.champion} accent="var(--gold)" accentLight="oklch(0.96 0.10 90)" height="100%" decoration="1" won={!!results.champion}/>
+          <AwardCard label="季軍" rank="3rd" player={thirdPlayer} accent="var(--bronze)" accentLight="oklch(0.94 0.07 55)" height="68%" decoration="3" won={!!thirdPlayer}/>
         </div>
-        <div className={`card soft ${challengeWinner ? 'champion-glow' : ''}`} style={{ marginTop:22, textAlign:'center' }}>
-          <div className="badge" style={{ marginBottom:14 }}>前屆冠軍挑戰賽</div>
-          <div className="slide-title" style={{ fontSize:46 }}>最終勝利者：{challengeWinner ? challengeWinner.name : '待定'}</div>
+        <div className={`card ${challengeWinner ? 'champion-glow' : 'soft'}`} style={{
+          marginTop:18, textAlign:'center', padding:'20px 28px',
+          background:challengeWinner ? 'linear-gradient(135deg,oklch(0.96 0.10 90 / .8),oklch(0.92 0.14 76 / .6))' : undefined,
+          border:challengeWinner ? '2px solid var(--gold)' : undefined,
+        }}>
+          <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:18, flexWrap:'wrap' }}>
+            <div className="badge" style={{ background:challengeWinner ? 'oklch(0.42 0.14 60)' : undefined, color:challengeWinner ? 'white' : undefined }}>前屆冠軍挑戰賽 · 五局三勝</div>
+            <div className="slide-title" style={{ fontSize:36, color:challengeWinner ? 'oklch(0.18 0.05 60)' : 'var(--ink)' }}>
+              {challengeWinner ? <>🏆 最終勝利者：{challengeWinner.name}</> : '最終勝利者：待定'}
+            </div>
+          </div>
         </div>
       </div>
       <Footer slide={9}/>
