@@ -15,9 +15,15 @@
 - 修正比分元件在產生對戰表後造成 React 空白畫面的錯誤。
 - 清理線上入口頁，只保留活動當天最終版入口。
 - 建立專案基準與進度紀錄。
-
-## 下一步
-
 - 推送至 GitHub。
 - 啟用 GitHub Pages。
-- 驗證公開網址可載入入口頁與最終版簡報。
+- 驗證公開網址可載入入口頁、最終版簡報與規則圖。
+
+## 上線結果
+
+- GitHub repo：https://github.com/jin40225-boop/pearl-black-white-guess-2026-final
+- GitHub Pages：https://jin40225-boop.github.io/pearl-black-white-guess-2026-final/
+- Pages 狀態：built
+- 公開入口頁：HTTP 200
+- 公開最終版簡報：HTTP 200
+- 公開規則圖：HTTP 200

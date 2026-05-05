@@ -2,6 +2,10 @@
 
 更新時間：2026-05-06 00:30 Asia/Taipei
 
+基準提交：`78c6424`
+GitHub repo：https://github.com/jin40225-boop/pearl-black-white-guess-2026-final
+GitHub Pages：https://jin40225-boop.github.io/pearl-black-white-guess-2026-final/
+
 ## 目標
 
 本專案是「黑白猜大賽第二屆」活動當天使用的網站式投影簡報。優先目標是活動現場能穩定開啟、投影、操作對戰表、產生名次，而不是一般行銷網站。

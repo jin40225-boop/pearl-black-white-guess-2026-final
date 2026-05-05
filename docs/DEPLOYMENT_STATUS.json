@@ -2,9 +2,9 @@
   "project": "黑白猜大賽第二屆活動網站",
   "baseline_date": "2026-05-06",
   "timezone": "Asia/Taipei",
-  "status": "prepared",
-  "repo": null,
-  "pages_url": null,
+  "status": "deployed",
+  "repo": "https://github.com/jin40225-boop/pearl-black-white-guess-2026-final",
+  "pages_url": "https://jin40225-boop.github.io/pearl-black-white-guess-2026-final/",
   "published_files": [
     "index.html",
     "活動當天最終版.html",
@@ -21,6 +21,10 @@
     "local_http_open": "passed",
     "bracket_generate": "passed",
     "winner_advance": "passed",
-    "pages_public_url": "pending"
+    "pages_public_url": "passed",
+    "pages_status": "built",
+    "public_entry_http": 200,
+    "public_final_deck_http": 200,
+    "public_rules_image_http": 200
   }
 }

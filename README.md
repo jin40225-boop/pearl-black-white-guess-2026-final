@@ -2,6 +2,11 @@
 
 這是活動當天使用的靜態投影簡報網站。入口頁會導向 `活動當天最終版.html`，正式上線只發布活動當天需要的檔案。
 
+## 線上網址
+
+- GitHub repo: https://github.com/jin40225-boop/pearl-black-white-guess-2026-final
+- GitHub Pages: https://jin40225-boop.github.io/pearl-black-white-guess-2026-final/
+
 ## 使用方式
 
 - 開啟 `index.html` 進入最終版投影簡報。
